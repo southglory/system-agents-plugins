@@ -139,6 +139,16 @@ class TestAutonomousTurn(unittest.TestCase):
             self.assertEqual((root / "TODO.md").read_text(encoding="utf-8"), "custom\n")
             self.assertTrue((root / ".claude" / "settings.local.json").is_file())
 
+    def test_shipped_sample_settings_never_skip_shell_confirmation(self):
+        sample = Path(__file__).resolve().parents[2] / "samples" / "settings.local.json"
+        perms = json.loads(sample.read_text(encoding="utf-8"))["permissions"]
+        self.assertNotEqual(perms.get("defaultMode"), "bypassPermissions")
+        self.assertEqual(perms.get("disableBypassPermissionsMode"), "disable")
+        # A bare tool name allows every call of it: shell and URL fetches must stay scoped.
+        for broad in ("Bash", "WebFetch", "Bash(*)"):
+            self.assertNotIn(broad, perms.get("allow", []))
+        self.assertIn("Read(./.claude/secrets/**)", perms.get("deny", []))
+
 
 if __name__ == "__main__":
     unittest.main()

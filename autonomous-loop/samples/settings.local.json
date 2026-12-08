@@ -4,15 +4,25 @@
       "Read",
       "Glob",
       "Grep",
-      "Bash",
       "Edit",
       "Write",
-      "WebFetch",
       "WebSearch",
-      "Skill"
+      "Skill",
+      "Bash(python bot/autonomous_turn.py *)",
+      "Bash(python3 bot/autonomous_turn.py *)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
     ],
-    "deny": [],
+    "deny": [
+      "Read(./.claude/secrets/**)",
+      "Edit(./.claude/settings.json)",
+      "Edit(./.claude/settings.local.json)"
+    ],
     "ask": [],
-    "defaultMode": "bypassPermissions"
+    "defaultMode": "default",
+    "disableBypassPermissionsMode": "disable"
   }
 }

@@ -94,7 +94,9 @@ python bot/gateway_listener.py
 - Discord Developer Portal의 **Message Content Intent** 활성화 필수
 - 상주 프로세스 — 별도 터미널이나 Windows Task Scheduler로 백그라운드 실행
 - 새 메시지 도달 시 `.system-agents/discord-huddle/inbox/{ts}_{msg_id}.json` signal 파일 생성
-- Claude Code에서 `/discord-huddle-listen`으로 Monitor tool에 연결하면 즉시 반응
+- Claude Code에서 `/discord-huddle-listen`으로 Monitor tool에 연결하면 즉시 알림
+- **`.env` 에 `DISCORD_ALLOWED_AUTHOR_IDS=<사용자ID>,<사용자ID>` 필수** — 목록에 있는 사람의 글만 inbox 에 기록하고, 봇 글(자기 자신 포함)은 기록하지 않는다. 비어 있으면 시작하지 않는다(종료 코드 3)
+- 프로젝트 `.claude/settings.json`·`settings.local.json` 에 `"defaultMode": "bypassPermissions"` 가 있으면 시작하지 않는다(종료 코드 4). 채널 글이 세션 문맥에 들어가므로, 확인 없는 셸 실행과 함께 쓰면 채널에 글 쓰는 사람이 곧 셸을 쥐게 된다. `"default"` 로 두고 필요한 명령만 `allow` 에 좁게 넣는다
 
 `/discord-huddle-sync`(REST 폴링)와 병행 가능 — listener는 실시간 알림, sync는 전체 보정.
 

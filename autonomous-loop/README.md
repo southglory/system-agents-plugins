@@ -82,7 +82,7 @@ Builder/backup are CLI, not skills:
 | `<project>/plugins/autonomous-loop/samples/` | 설치된 샘플 원본 | ✅ yes |
 | `<project>/TODO.md` | optional goal 파일 (할 일 + 승인 대기) | 사용자 선택 |
 | `<project>/LOOP_RULES.md` | optional 루프 운영 규칙 | 사용자 선택 |
-| `<project>/.claude/settings.local.json` | optional 권한 설정 (`bypassPermissions`) | 사용자 선택 |
+| `<project>/.claude/settings.local.json` | optional 권한 설정 — 루프 명령만 좁게 허용, 권한 우회 모드는 막음 | 사용자 선택 |
 | `<project>/skills/autonomous-loop/SKILL.md` | 루프 로직 | ✅ 프로젝트가 원하면 추적 가능 (발화 없음) |
 
 ## 조합 가능한 플러그인 (Composable plugins)

@@ -25,6 +25,7 @@ from pathlib import Path
 import discord
 
 from discord_lib.config import Config, ConfigError
+from discord_lib.listen_guard import ALLOWED_AUTHORS_KEY, bypass_settings, should_record
 from discord_lib.paths import ensure_data_dir
 
 
@@ -71,6 +72,13 @@ class Listener(discord.Client):
     async def on_message(self, message: discord.Message):
         if message.channel.id != self.target_channel_id:
             return
+        self_id = str(self.user.id) if self.user else None
+        if not should_record(
+            str(message.author.id), message.author.bot, self.cfg.allowed_author_ids, self_id
+        ):
+            # Not on the allow list (or a bot, or us): never reaches the agent.
+            logging.info(f"skipped message {message.id}: author {message.author.id} not allowed")
+            return
         try:
             path = _write_signal(self.inbox, message)
             logging.info(f"signal written: {path.name} from {message.author.global_name or message.author.name}")
@@ -98,6 +106,25 @@ def main(argv: list[str] | None = None) -> int:
         print(f"config error: {exc}", file=sys.stderr)
         print("see docs/SETUP.md for setup steps.", file=sys.stderr)
         return 3
+
+    if not cfg.allowed_author_ids:
+        print(
+            f"config error: {ALLOWED_AUTHORS_KEY} is empty. List the Discord user IDs "
+            "whose messages may reach the agent (comma separated).",
+            file=sys.stderr,
+        )
+        return 3
+    bypass = bypass_settings(cfg.project_root)
+    if bypass:
+        print(
+            "refusing to start: these settings put Claude sessions in bypassPermissions "
+            "mode, so a channel message could run commands unchecked:",
+            file=sys.stderr,
+        )
+        for path in bypass:
+            print(f"  {path}", file=sys.stderr)
+        print("set permissions.defaultMode to \"default\" (see docs/SETUP.md).", file=sys.stderr)
+        return 4
 
     client = Listener(cfg)
 

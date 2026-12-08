@@ -10,7 +10,7 @@
 - 메인 루프가 공용 PERSONA / PERSONA_POOL을 컨텍스트로 두고, 판단 지점에서 **진짜로 멈추지 않고**
   "devram이라면 어떻게 답했을지"를 스스로 판단해 진행한다.
 - 미심쩍으면 승인 대신 "검증 되묻기"를 생성하고, 그 답을 스스로 점검해 합리적이면 진행.
-- 권한 팝업: settings의 `defaultMode: bypassPermissions`로 자동 통과 → 권한 때문에 멈추지 않음.
+- 권한 팝업: 루프가 쓰는 명령(`autonomous_turn.py`, `git status/diff/log/add/commit`)과 파일 읽기·고치기는 settings 의 `allow` 로 자동 통과. 그 밖의 셸 명령은 확인을 묻는다 — 권한 우회 모드(`bypassPermissions`)는 쓰지 않는다. 확인이 필요한 명령을 만나면 아래 「승인 필요한 작업」처럼 `## 승인 대기` 로 미루고 다음 일로 간다.
 
 ## 매 사이클 동작
 1. `TODO.md`의 안 끝난 `[ ]` 항목을 확인한다.

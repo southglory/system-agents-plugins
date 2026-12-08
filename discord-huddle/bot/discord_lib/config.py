@@ -12,6 +12,7 @@ from pathlib import Path
 
 from dotenv import dotenv_values
 
+from .listen_guard import ALLOWED_AUTHORS_KEY, parse_author_ids
 from .paths import (
     resolve_data_dir,
     resolve_project_root,
@@ -53,6 +54,8 @@ class Config:
     project_root: Path
     data_dir: Path
     summary_dir: Path
+    # Discord user IDs the gateway listener records; empty = listener won't start.
+    allowed_author_ids: frozenset = frozenset()
 
     @classmethod
     def load(
@@ -95,4 +98,5 @@ class Config:
             project_root=root,
             data_dir=resolve_data_dir(root, overrides=values),
             summary_dir=resolve_summary_dir(root, overrides=values),
+            allowed_author_ids=parse_author_ids(values.get(ALLOWED_AUTHORS_KEY)),
         )
